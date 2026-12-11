@@ -16,6 +16,7 @@ setup(
     name = 'pyOpenTTDAdmin',
     version = '1.1.1',
     packages = ['pyopenttdadmin', 'aiopyopenttdadmin'],
+    python_requires = '>=3.10',
     install_requires = [],  # Add any dependencies here
     author = 'liki-mc',
     description = 'Python library to communicate with OpenTTD Admin port',
