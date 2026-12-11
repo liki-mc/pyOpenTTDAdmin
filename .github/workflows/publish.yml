@@ -7,6 +7,9 @@ on:
       - 'v*.*.*'
       - 'test_v*.*.*'
 
+permissions:
+  contents: read  # Least-privilege default; jobs that need more override this
+
 jobs:
 # Builds the pythond distribution (wheel and source tarball)
   build_wheels:
@@ -152,6 +155,6 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }} # A temporary token that is automatically generated each time the workflow is run
         run: >-
           gh release create
-          '$\{\{ github.ref_name \}\}'
-          --repo '$\{\{ github.repository \}\}'
-          --notes "Release for version $\{\{ github.ref_name \}\}"
+          '${{ github.ref_name }}'
+          --repo '${{ github.repository }}'
+          --notes "Release for version ${{ github.ref_name }}"
